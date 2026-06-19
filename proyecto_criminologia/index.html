@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Test de Psicopatología</title>
+    <style>
+        /* Estilos Generales y Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            border-bottom: 2px solid #e0e5ec;
+            padding-bottom: 15px;
+        }
+
+        .section {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Formulario de Registro */
+        .register-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #34495e;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 14px 18px;
+            border: 2px solid #e0e5ec;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: white;
+            outline: none;
+            width: 100%;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.2);
+        }
+
+        /* Botones */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: #4a90e2;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.3);
+            background: #357abd;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            box-shadow: 0 10px 25px rgba(149, 165, 166, 0.3);
+        }
+
+        .btn-success {
+            background: #27ae60;
+        }
+        .btn-success:hover {
+            background: #1e8449;
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-warning {
+            background: #f39c12;
+        }
+        .btn-warning:hover {
+            background: #d68910;
+            box-shadow: 0 10px 25px rgba(243, 156, 18, 0.3);
+        }
+
+        /* Preguntas */
+        .question-item {
+            background: #f8f9fc;
+            border-radius: 20px;
+            padding: 20px 22px;
+            margin-bottom: 22px;
+            border-left: 6px solid #4a90e2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            align-items: center;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #34495e;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 30px;
+            background: white;
+            border: 1px solid #e0e5ec;
+            transition: 0.2s;
+        }
+
+        .options label:hover {
+            background: #eaf2fb;
+            border-color: #4a90e2;
+        }
+
+        .options input[type="radio"] {
+            accent-color: #4a90e2;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .question-counter {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        /* Resultados */
+        .result-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f7;
+        }
+
+        .result-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .score-bar {
+            background: #ecf0f1;
+            border-radius: 50px;
+            height: 20px;
+            overflow: hidden;
+            margin: 10px 0 8px 0;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 50px;
+            transition: width 0.8s ease;
+            background: linear-gradient(90deg, #4a90e2, #3498db);
+            width: 0%;
+        }
+
+        .score-fill.tlp {
+            background: linear-gradient(90deg, #9b59b6, #8e44ad);
+        }
+
+        .score-fill.psico {
+            background: linear-gradient(90deg, #e67e22, #d35400);
+        }
+
+        .score-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .interpretation {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #f0f4f8;
+            font-size: 0.95rem;
+            border-left: 4px solid #4a90e2;
+        }
+
+        .interpretation.low {
+            border-left-color: #27ae60;
+            background: #eafaf1;
+        }
+        .interpretation.medium {
+            border-left-color: #f39c12;
+            background: #fef9e7;
+        }
+        .interpretation.high {
+            border-left-color: #e74c3c;
+            background: #fdedec;
+        }
+
+        /* Tabla de Clasificación */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 25px 0 15px 0;
+            border-radius: 18px;
+            border: 1px solid #e0e5ec;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 500px;
+        }
+
+        thead {
+            background: #2c3e50;
+            color: white;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid #e0e5ec;
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.75rem;
+        }
+
+        tbody tr:hover {
+            background: #f5f7fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .badge.tlp { background: #8e44ad; }
+        .badge.psico { background: #d35400; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+
+        .flex-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .flex-buttons .btn {
+            width: auto;
+            flex: 1 1 180px;
+        }
+
+        /* Utilidades */
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-10 { margin-bottom: 10px; }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .question-item {
+                padding: 16px 16px;
+            }
+            .options {
+                gap: 6px;
+            }
+            .options label {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+                flex: 1 0 auto;
+            }
+            .btn {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+            .result-card h3 {
+                font-size: 1.2rem;
+            }
+            .flex-buttons .btn {
+                flex: 1 0 100%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .options label {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            th, td {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <h1>🧠 Evaluación Psicopatológica</h1>
+        <p class="subtitle">Trastorno Límite de la Personalidad · Psicosis por Sustancias</p>
+
+        <!-- ========== SECCIÓN 1: REGISTRO ========== -->
+        <div id="section-register" class="section">
+            <div style="max-width:500px; margin:0 auto;">
+                <p style="text-align:center; color:#555; margin-bottom:25px;">Registra tus datos para comenzar el test de 10 preguntas.</p>
+                <form id="registerForm" class="register-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" placeholder="Ej. Ana Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edad">Edad</label>
+                        <input type="number" id="edad" placeholder="18" min="12" max="99" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" required>
+                            <option value="">Selecciona...</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Comenzar Test →</button>
+                </form>
+                <div style="margin-top:30px; text-align:center;">
+                    <button id="btnVerRanking" class="btn btn-secondary" style="width:auto; padding:10px 30px;">📊 Ver Clasificación</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SECCIÓN 2: TEST ========== -->
+        <div id="section-test" class="section hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:20px;">
+                <span style="font-weight:600; color:#2c3e50;" id="userDisplay">👤 Usuario</span>
+                <span style="background:#4a90e2; color:white; padding:6px 18px; border-radius:50px; font-weight:700; font-size:0.9rem;" id="progressDisplay">1 / 10</span>
+            </div>
+            <form id="testForm">
+                <div id="questionsContainer"></div>
+                <button type="submit" class="btn btn-success">✅ Ver Resultados</button>
+            </form>
+        </div>
+
+        <!-- ========== SECCIÓN 3: RESULTADOS ========== -->
+        <div id="section-results" class="section hidden">
+            <h2 style="text-align:center; color:#2c3e50; margin-bottom:10px;">📋 Tus Resultados</h2>
+            <p style="text-align:center; color:#7f8c8d; margin-bottom:20px;" id="resultUser">Participante</p>
+            <div id="resultCards"></div>
+            <div class="flex-buttons">
+                <button id="btnVolverRegistro" class="btn btn-secondary">🔄 Nuevo Test</button>
+                <button id="btnVerRankingDesdeResultados" class="btn btn-warning">📊 Ver Clasificación</button>
+            </div>
+        </div>
+
+        <!-- ========== SECCIÓN 4: RANKING ========== -->
+        <div id="section-ranking" class="section hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:15px;">
+                <h2 style="color:#2c3e50;">🏆 Tabla de Clasificación</h2>
+                <button id="btnCerrarRanking" class="btn btn-secondary" style="width:auto; padding:8px 25px;">✕ Cerrar</button>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nombre</th>
+                            <th>Edad</th>
+                            <th>TLP</th>
+                            <th>Psicosis</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingBody">
+                    </tbody>
+                </table>
+            </div>
+            <div style="text-align:center; margin-top:10px;">
+                <button id="btnLimpiarRanking" class="btn btn-secondary" style="width:auto; padding:8px 25px; background:#e74c3c;">🗑️ Limpiar Datos</button>
+            </div>
+        </div>
+
+    </div>
+<script>
+        (function() {
+            'use strict';
+
+            // -------- PREGUNTAS (10) --------
+            // Cada pregunta tiene: id, texto, y un peso para TLP y para Psicosis (1-3)
+            const QUESTIONS = [
+                { id: 1, text: "¿Sientes un miedo intenso e irracional a ser abandonado por tus seres queridos?", tlp: 3, psico: 0 },
+                { id: 2, text: "¿Has experimentado alucinaciones (ver, oír o sentir cosas que no existen) después de consumir alcohol o drogas?", tlp: 0, psico: 3 },
+                { id: 3, text: "¿Tus relaciones personales suelen ser muy intensas e inestables, pasando de la idealización a la decepción total?", tlp: 3, psico: 0 },
+                { id: 4, text: "¿Has sentido que otras personas te persiguen, te vigilan o quieren hacerte daño, especialmente tras el consumo de sustancias?", tlp: 1, psico: 3 },
+                { id: 5, text: "¿Tienes dificultad para controlar tus impulsos, como gastar dinero, comer en exceso o tener conductas sexuales de riesgo?", tlp: 3, psico: 1 },
+                { id: 6, text: "¿Has tenido episodios de agresividad o violencia física que no puedes explicar o de los que te arrepientes profundamente?", tlp: 2, psico: 2 },
+                { id: 7, text: "¿Sientes un vacío interno constante y una profunda incertidumbre sobre quién eres realmente?", tlp: 3, psico: 0 },
+                { id: 8, text: "¿Has sufrido de ideas delirantes (creencias falsas) o paranoia severa en momentos de mucho estrés o tras consumir sustancias?", tlp: 1, psico: 3 },
+                { id: 9, text: "¿Tienes cambios de humor muy bruscos e intensos, que duran solo horas, pasando de la ira a la tristeza profunda?", tlp: 3, psico: 1 },
+                { id: 10, text: "¿Has recurrido al consumo de sustancias para escapar de tus emociones o para sentirte 'normal'?", tlp: 2, psico: 3 }
+            ];
+
+            // -------- ESTADO --------
+            let currentUser = null; // { nombre, edad, sexo }
+            let answers = {};
+
+            // -------- DOM ELEMENTS --------
+            const sectionRegister = document.getElementById('section-register');
+            const sectionTest = document.getElementById('section-test');
+            const sectionResults = document.getElementById('section-results');
+            const sectionRanking = document.getElementById('section-ranking');
+
+            const registerForm = document.getElementById('registerForm');
+            const testForm = document.getElementById('testForm');
+            const questionsContainer = document.getElementById('questionsContainer');
+            const progressDisplay = document.getElementById('progressDisplay');
+            const userDisplay = document.getElementById('userDisplay');
+            const resultUser = document.getElementById('resultUser');
+            const resultCards = document.getElementById('resultCards');
+
+            const btnVerRanking = document.getElementById('btnVerRanking');
+            const btnVerRankingDesdeResultados = document.getElementById('btnVerRankingDesdeResultados');
+            const btnCerrarRanking = document.getElementById('btnCerrarRanking');
+            const btnLimpiarRanking = document.getElementById('btnLimpiarRanking');
+            const btnVolverRegistro = document.getElementById('btnVolverRegistro');
+
+            // -------- UTILS --------
+            function showSection(sectionId) {
+                document.querySelectorAll('.section').forEach(el => el.classList.add('hidden'));
+                document.getElementById(sectionId).classList.remove('hidden');
+            }
+
+            function getRanking() {
+                try {
+                    return JSON.parse(localStorage.getItem('rankingData')) || [];
+                } catch { return []; }
+            }
+
+            function saveRanking(ranking) {
+                localStorage.setItem('rankingData', JSON.stringify(ranking));
+            }
+
+            function addToRanking(entry) {
+                const ranking = getRanking();
+                ranking.push(entry);
+                saveRanking(ranking);
+            }
+
+            // -------- RENDER RANKING --------
+            function renderRanking() {
+                const ranking = getRanking();
+                const tbody = document.getElementById('rankingBody');
+                if (ranking.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Aún no hay participantes registrados.</td></tr>`;
+                    return;
+                }
+                // Ordenar por puntaje total (TLP + Psicosis) descendente
+                const sorted = [...ranking].sort((a, b) => (b.tlp + b.psico) - (a.tlp + a.psico));
+                tbody.innerHTML = sorted.map((p, index) => `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><strong>${p.nombre}</strong></td>
+                        <td>${p.edad}</td>
+                        <td><span class="badge tlp">${p.tlp}</span></td>
+                        <td><span class="badge psico">${p.psico}</span></td>
+                    </tr>
+                `).join('');
+            }
+
+            // -------- RENDER TEST --------
+            function renderQuestions() {
+                let html = '';
+                QUESTIONS.forEach((q, idx) => {
+                    const number = idx + 1;
+                    html += `
+                        <div class="question-item" data-qid="${q.id}">
+                            <div class="question-text">${number}. ${q.text}</div>
+                            <div class="options">
+                                <label><input type="radio" name="q${q.id}" value="0" required> Nunca</label>
+                                <label><input type="radio" name="q${q.id}" value="1"> A veces</label>
+                                <label><input type="radio" name="q${q.id}" value="2"> Frecuentemente</label>
+                                <label><input type="radio" name="q${q.id}" value="3"> Siempre / Casi siempre</label>
+                            </div>
+                        </div>
+                    `;
+                });
+                questionsContainer.innerHTML = html;
+                updateProgress();
+            }
+
+            function updateProgress() {
+                const total = QUESTIONS.length;
+                const radios = document.querySelectorAll('#testForm input[type="radio"]:checked');
+                const answered = radios.length;
+                progressDisplay.textContent = `${answered} / ${total}`;
+            }
+
+            // -------- CALCULAR PUNTUACIONES --------
+            function calculateScores() {
+                let tlpScore = 0;
+                let psicoScore = 0;
+                let totalAnswered = 0;
+
+                QUESTIONS.forEach(q => {
+                    const val = parseInt(document.querySelector(`input[name="q${q.id}"]:checked`)?.value || 0);
+                    if (val > 0) totalAnswered++;
+                    tlpScore += val * q.tlp;
+                    psicoScore += val * q.psico;
+                });
+
+                // Normalizar a escala 0-10 aproximadamente
+                const maxTlp = QUESTIONS.reduce((acc, q) => acc + (3 * q.tlp), 0);
+                const maxPsico = QUESTIONS.reduce((acc, q) => acc + (3 * q.psico), 0);
+
+                const tlpNormalized = Math.round((tlpScore / maxTlp) * 10);
+                const psicoNormalized = Math.round((psicoScore / maxPsico) * 10);
+
+                return { tlp: Math.min(tlpNormalized, 10), psico: Math.min(psicoNormalized, 10), totalAnswered };
+            }
+
+            // -------- MOSTRAR RESULTADOS --------
+            function showResults(tlpScore, psicoScore) {
+                const user = currentUser;
+                resultUser.textContent = `👤 ${user.nombre} (${user.edad} años, ${user.sexo})`;
+
+                const tlpInterpretation = tlpScore <= 3 ? 'Bajo' : (tlpScore <= 6 ? 'Moderado' : 'Alto');
+                const psicoInterpretation = psicoScore <= 3 ? 'Bajo' : (psicoScore <= 6 ? 'Moderado' : 'Alto');
+
+                const tlpClass = tlpScore <= 3 ? 'low' : (tlpScore <= 6 ? 'medium' : 'high');
+                const psicoClass = psicoScore <= 3 ? 'low' : (psicoScore <= 6 ? 'medium' : 'high');
+
+                const tlpDesc = tlpScore <= 3 ? 'Pocos síntomas compatibles con TLP.' : (tlpScore <= 6 ? 'Presencia de síntomas moderados. Se sugiere evaluación profesional.' : 'Sintomatología significativa. Es recomendable consultar a un especialista.');
+                const psicoDesc = psicoScore <= 3 ? 'Pocos síntomas compatibles con psicosis por sustancias.' : (psicoScore <= 6 ? 'Presencia de síntomas moderados. Se sugiere evaluación profesional.' : 'Sintomatología significativa. Es recomendable consultar a un especialista.');
+
+                resultCards.innerHTML = `
+                    <div class="result-card">
+                        <h3>🧩 Trastorno Límite de la Personalidad (TLP)</h3>
+                        <div class="score-bar"><div class="score-fill tlp" style="width:${tlpScore * 10}%;"></div></div>
+                        <div class="score-value">Puntuación: ${tlpScore} / 10</div>
+                        <div class="interpretation ${tlpClass}"><strong>${tlpInterpretation}:</strong> ${tlpDesc}</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>🧪 Psicosis por Sustancias</h3>
+                        <div class="score-bar"><div class="score-fill psico" style="width:${psicoScore * 10}%;"></div></div>
+                        <div class="score-value">Puntuación: ${psicoScore} / 10</div>
+                        <div class="interpretation ${psicoClass}"><strong>${psicoInterpretation}:</strong> ${psicoDesc}</div>
+                    </div>
+                `;
+
+                // Guardar en ranking
+                addToRanking({
+                    nombre: user.nombre,
+                    edad: user.edad,
+                    sexo: user.sexo,
+                    tlp: tlpScore,
+                    psico: psicoScore,
+                    fecha: new Date().toLocaleDateString()
+                });
+
+                showSection('section-results');
+            }
+
+            // -------- EVENT LISTENERS --------
+
+            // 1. Registro
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nombre = document.getElementById('nombre').value.trim();
+                const edad = parseInt(document.getElementById('edad').value);
+                const sexo = document.getElementById('sexo').value;
+
+                if (!nombre || !edad || !sexo) {
+                    alert('Por favor, completa todos los campos.');
+                    return;
+                }
+                if (edad < 12 || edad > 99) {
+                    alert('La edad debe estar entre 12 y 99 años.');
+                    return;
+                }
+
+                currentUser = { nombre, edad, sexo };
+                userDisplay.textContent = `👤 ${nombre} (${edad} años)`;
+                renderQuestions();
+                showSection('section-test');
+            });
+
+            // 2. Escuchar cambios en radio buttons para actualizar progreso
+            document.addEventListener('change', function(e) {
+                if (e.target.matches('input[type="radio"]')) {
+                    updateProgress();
+                }
+            });
+
+            // 3. Envío del test
+            testForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const radios = document.querySelectorAll('#testForm input[type="radio"]:checked');
+                if (radios.length < QUESTIONS.length) {
+                    alert('Por favor, responde todas las preguntas antes de ver los resultados.');
+                    return;
+                }
+                const { tlp, psico } = calculateScores();
+                showResults(tlp, psico);
+            });
+
+            // 4. Volver a registro
+            btnVolverRegistro.addEventListener('click', function() {
+                currentUser = null;
+                testForm.reset();
+                renderQuestions();
+                showSection('section-register');
+            });
+
+            // 5. Ver Ranking
+            function openRanking() {
+                renderRanking();
+                showSection('section-ranking');
+            }
+
+            btnVerRanking.addEventListener('click', openRanking);
+            btnVerRankingDesdeResultados.addEventListener('click', openRanking);
+
+            btnCerrarRanking.addEventListener('click', function() {
+                if (currentUser && document.getElementById('section-results').classList.contains('hidden') === false) {
+                    showSection('section-results');
+                } else if (currentUser && document.getElementById('section-test').classList.contains('hidden') === false) {
+                    showSection('section-test');
+                } else {
+                    showSection('section-register');
+                }
+            });
+
+            // 6. Limpiar Ranking
+            btnLimpiarRanking.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que quieres eliminar todos los datos del ranking?')) {
+                    localStorage.removeItem('rankingData');
+                    renderRanking();
+                }
+            });
+
+            // 7. Inicialización: mostrar registro
+            showSection('section-register');
+            renderRanking();
+
+        })();
+    </script>
+</body>
+</html>
+    
